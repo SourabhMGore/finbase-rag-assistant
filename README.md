@@ -199,7 +199,7 @@ The evaluation set covers FD minimum amount and senior-citizen rates, premature 
 
 **Measured local keyword-only results in the current development environment:** after the final retrieval changes, the 13-answerable-question evaluation recorded Hit@1 **10/13**, Hit@3 **12/13**, Hit@5 **13/13**, MRR **0.853**, and unsupported-question abstention **2/2**. These figures are for the answerable retrieval cases in the evaluation set and were measured with `USE_DENSE=0`; they are not dense/hybrid or Gemini answer-quality results. Re-run the commands in your Docker environment and update this section if results differ.
 
-Automated tests cover PDF ingestion, currency repair, FAQ deduplication, the two previously failing retrieval questions, the FD multi-part question, unsupported-question gating, follow-up context, API validation, citation-index checks, empty-index handling, and invalid FAISS IDs. Dense model operation and live Gemini generation still require verification in the target Docker environment with the relevant dependencies and credentials.
+Automated tests cover PDF ingestion, currency repair, FAQ deduplication, the two previously failing retrieval questions, the FD multi-part question, unsupported-question gating, follow-up context, API validation, citation-index checks, empty-index handling, and invalid FAISS IDs. Dense retrieval was verified successfully in Docker (dense=True), and live Gemini generation was tested with a working API key. All 15 automated tests passed. The deployed Render application was also tested successfully for grounded answers, citations, and unsupported-question abstention.
 
 ## Limitations and next validation steps
 
@@ -210,4 +210,5 @@ Automated tests cover PDF ingestion, currency repair, FAQ deduplication, the two
 - **Live deployment:** https://finbase-rag-assistant-bzk8.onrender.com
 - Deployed on Render using Docker. Environment variables are configured through the Render dashboard. The free instance may spin down after inactivity, resulting in a cold-start delay.
 - Financial policy content should be treated as assignment data and verified against the authoritative source documents before real customer use.
+
 
