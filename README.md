@@ -1,4 +1,4 @@
-# FinBase AI Customer Support Assistant
+﻿# FinBase AI Customer Support Assistant
 
 A document-grounded financial customer-support assistant built with FastAPI, PDF extraction, hybrid retrieval (BM25 + FAISS), and Gemini. It answers questions from six supplied FinBase policy PDFs, returns document/page references, and abstains when the knowledge base does not provide sufficient evidence.
 
@@ -51,21 +51,21 @@ flowchart TD
 
 ```text
 finbase/
-├── app/
-│   ├── main.py             # FastAPI routes and request validation
-│   └── rag.py              # PDF ingestion, retrieval, Gemini and citations
-├── data/                   # Six supplied FinBase policy PDFs
-├── eval/
-│   └── evaluate.py         # Hit@k, MRR and abstention evaluation
-├── tests/
-│   └── test_app.py         # Ingestion, retrieval, API and regression tests
-├── static/
-│   └── index.html          # Responsive FinBase support interface
-├── .dockerignore
-├── .env.example
-├── Dockerfile
-├── requirements.txt
-└── README.md
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ main.py             # FastAPI routes and request validation
+â”‚   â””â”€â”€ rag.py              # PDF ingestion, retrieval, Gemini and citations
+â”œâ”€â”€ data/                   # Six supplied FinBase policy PDFs
+â”œâ”€â”€ eval/
+â”‚   â””â”€â”€ evaluate.py         # Hit@k, MRR and abstention evaluation
+â”œâ”€â”€ tests/
+â”‚   â””â”€â”€ test_app.py         # Ingestion, retrieval, API and regression tests
+â”œâ”€â”€ static/
+â”‚   â””â”€â”€ index.html          # Responsive FinBase support interface
+â”œâ”€â”€ .dockerignore
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ Dockerfile
+â”œâ”€â”€ requirements.txt
+â””â”€â”€ README.md
 ```
 
 ## Technology choices
@@ -127,7 +127,7 @@ Copy `.env.example` to `.env` and provide your own Gemini key locally. Never com
 | Variable | Default | Description |
 |---|---|---|
 | `GEMINI_API_KEY` | unset | Gemini API key; required for generated answers |
-| `GEMINI_MODEL` | `gemini-flash-latest` | Gemini model identifier |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model identifier |
 | `USE_DENSE` | `1` | Set `0` to run BM25-only mode |
 | `DENSE_THRESHOLD` | `0.70` | Minimum normalized dense similarity used by the relevance gate |
 | `RETRIEVAL_COVERAGE_THRESHOLD` | `0.55` | Minimum best-evidence query-term coverage |
@@ -207,5 +207,7 @@ Automated tests cover PDF ingestion, currency repair, FAQ deduplication, the two
 - Citation-index validation ensures references point to retrieved chunks, but it is not a complete semantic entailment verifier for every sentence.
 - Dense retrieval depends on first-time model download and compatible Linux packages.
 - The current evaluation set is small and synthetic; metrics should not be interpreted as production performance.
-- No public deployment is included in this repository. Configure the target host, environment variables, and public URL separately.
+- **Live deployment:** https://finbase-rag-assistant-bzk8.onrender.com
+- Deployed on Render using Docker. Environment variables are configured through the Render dashboard. The free instance may spin down after inactivity, resulting in a cold-start delay.
 - Financial policy content should be treated as assignment data and verified against the authoritative source documents before real customer use.
+
