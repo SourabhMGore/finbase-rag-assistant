@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+venv
+__pycache__
+.pytest_cache
+*.py[cod]
+finbase-current.zip
+finbase-fixed.zip

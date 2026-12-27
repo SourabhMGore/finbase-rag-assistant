@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>FinBase | AI Financial Support</title>
+<style>
+:root{--ink:#14233b;--muted:#718096;--line:#e7ecf3;--paper:#fff;--bg:#f5f7fb;--blue:#315efb;--blue2:#2449d8;--teal:#12a995;--soft:#eef3ff;--shadow:0 18px 55px rgba(24,45,84,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:258px 1fr;max-width:1600px;margin:auto}
+aside{background:#fff;border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#315efb,#12a995);display:grid;place-items:center;color:white;font-weight:800;font-size:19px;box-shadow:0 8px 18px #315efb33}.brand-name{font-size:18px;font-weight:800;letter-spacing:-.5px}.brand-sub{display:block;color:#8a97aa;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin-top:-2px}
+.new-chat{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:13px 15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 9px 20px #315efb2b;transition:.2s}.new-chat:hover{background:var(--blue2);transform:translateY(-1px)}.side-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9aa6b8;font-weight:800;padding:0 10px;margin-bottom:-15px}.nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:#53627a;font-weight:600;font-size:13px}.nav-item.active{background:var(--soft);color:var(--blue)}.nav-icon{width:19px;text-align:center;font-size:16px}.side-spacer{flex:1}.kb-card{border:1px solid var(--line);background:#fbfcff;border-radius:14px;padding:14px}.kb-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#aab4c3}.dot.ok{background:var(--teal);box-shadow:0 0 0 4px #12a99518}.kb-meta{color:var(--muted);font-size:11px;margin:7px 0 0 16px}.side-foot{font-size:11px;color:#a0aabb;padding:0 8px}
+main{min-width:0;padding:25px clamp(18px,4vw,60px) 34px;display:flex;flex-direction:column;min-height:100vh}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}.crumb{font-size:12px;color:#8995a8;font-weight:600}.crumb strong{color:#465570}.top-status{display:flex;align-items:center;gap:8px;padding:7px 11px;background:#fff;border:1px solid var(--line);border-radius:99px;color:#66758c;font-size:11px;font-weight:700}.top-status .dot{width:7px;height:7px}.content{width:min(880px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column}.welcome{text-align:center;padding:35px 12px 25px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#eaf8f6;color:#138d7e;border-radius:99px;padding:6px 11px;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}.welcome h1{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-1.7px;margin:18px 0 12px;font-weight:800}.welcome h1 span{background:linear-gradient(90deg,#315efb,#12a995);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome p{color:var(--muted);max-width:560px;margin:0 auto;font-size:14px}
+.prompt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.prompt{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;text-align:left;min-height:105px;transition:.2s;box-shadow:0 3px 12px #182d5406}.prompt:hover{border-color:#b9c9ff;box-shadow:0 12px 25px #315efb12;transform:translateY(-2px)}.prompt-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--blue);font-size:16px;margin-bottom:11px}.prompt strong{display:block;font-size:12px;margin-bottom:3px}.prompt small{color:var(--muted);font-size:11px}
+.chat{display:none;flex-direction:column;gap:16px;padding:5px 0 20px}.chat.visible{display:flex}.message{display:flex;gap:11px;align-items:flex-start;max-width:100%}.message.user{justify-content:flex-end}.avatar{flex:0 0 31px;width:31px;height:31px;border-radius:11px;background:#eaf0ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:11px}.message.user .avatar{order:2;background:#e9f8f5;color:#138d7e}.bubble{max-width:min(700px,calc(100% - 45px));background:#fff;border:1px solid var(--line);border-radius:4px 15px 15px 15px;padding:13px 16px;box-shadow:0 5px 18px #182d5408;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.message.user .bubble{background:#315efb;color:#fff;border-color:#315efb;border-radius:15px 4px 15px 15px}.bubble p{margin:0}.bubble-meta{font-size:10px;color:#a1aabc;margin:0 0 6px;font-weight:700}.message.user .bubble-meta{color:#dce5ff}.sources{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.sources-title{font-size:10px;color:#75839a;font-weight:800;letter-spacing:.8px;text-transform:uppercase;margin-bottom:7px}.source-card{border:1px solid var(--line);border-radius:10px;margin:7px 0;overflow:hidden;background:#fbfcff}.source-card summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:11px;font-weight:700;color:#43536d;display:flex;justify-content:space-between;gap:10px}.source-card summary::-webkit-details-marker{display:none}.source-card summary:after{content:'+';color:var(--blue);font-size:15px}.source-card[open] summary:after{content:'−'}.source-body{padding:0 12px 12px;color:#65738a;font-size:11px;white-space:pre-wrap}.source-tag{font-size:9px;color:#315efb;background:#edf2ff;padding:3px 6px;border-radius:5px;white-space:nowrap}.bubble-actions{display:flex;justify-content:flex-end;margin-top:8px}.copy-btn{border:0;background:transparent;color:#8390a3;font-size:10px;font-weight:700;padding:3px 5px}.copy-btn:hover{color:var(--blue)}.loading-dots{display:inline-flex;gap:4px;margin-left:5px}.loading-dots i{width:5px;height:5px;border-radius:50%;background:#8293b4;animation:pulse 1s infinite ease-in-out}.loading-dots i:nth-child(2){animation-delay:.15s}.loading-dots i:nth-child(3){animation-delay:.3s}@keyframes pulse{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.composer-wrap{position:sticky;bottom:0;padding:15px 0 0;background:linear-gradient(180deg,#f5f7fb00,#f5f7fb 22%)}.composer{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dfe6f0;border-radius:16px;padding:8px 9px 8px 17px;box-shadow:var(--shadow)}.composer:focus-within{border-color:#9eb4ff;box-shadow:0 0 0 4px #315efb12,var(--shadow)}.composer input{border:0;outline:0;min-width:0;flex:1;padding:9px 0;color:var(--ink);font-size:13px;background:transparent}.composer input::placeholder{color:#a0aabc}.send{border:0;background:var(--blue);color:white;width:40px;height:40px;border-radius:12px;font-size:17px;display:grid;place-items:center;transition:.2s}.send:hover{background:var(--blue2)}.send:disabled{opacity:.45;cursor:not-allowed}.privacy{text-align:center;color:#a0aabb;font-size:10px;margin:10px 0 0}.error{color:#b84b4b}.mobile-menu{display:none;border:1px solid var(--line);background:white;border-radius:9px;padding:8px 10px;color:var(--ink)}
+@media(max-width:850px){.shell{grid-template-columns:220px 1fr}aside{padding:20px 13px}main{padding:20px 22px}}
+@media(max-width:650px){.shell{display:block}aside{display:none;position:fixed;z-index:10;inset:0 auto 0 0;width:270px;box-shadow:var(--shadow)}aside.open{display:flex}.mobile-menu{display:block}.topbar{margin-bottom:12px}.prompt-grid{grid-template-columns:repeat(2,1fr);gap:9px}.prompt{padding:12px;min-height:96px}.welcome{padding:38px 5px 18px}.welcome h1{font-size:32px}.welcome p{font-size:13px}main{padding:14px 14px 20px;min-height:100dvh}.top-status{font-size:10px}.bubble{font-size:12px;padding:11px 13px}.composer{border-radius:14px}.side-foot{margin-top:10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside id="sidebar">
+  <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">FinBase</div><span class="brand-sub">Intelligent support</span></div></div>
+  <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+  <div class="side-label">Workspace</div>
+  <div class="nav-item active"><span class="nav-icon">◈</span> AI Support Assistant</div>
+  <div class="nav-item"><span class="nav-icon">▤</span> Financial knowledge base</div>
+  <div class="side-spacer"></div>
+  <div class="kb-card"><div class="kb-top"><span class="dot" id="kbDot"></span><span id="kbStatus">Checking knowledge base…</span></div><p class="kb-meta" id="kbMeta">Connecting to FinBase documents</p></div>
+  <div class="side-foot">Answers are grounded in FinBase policy documents.</div>
+</aside>
+<main>
+  <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button><div class="crumb">Workspace <span> / </span> <strong>AI Support</strong></div></div><div class="top-status"><span class="dot" id="topDot"></span><span id="topStatus">Checking service</span></div></header>
+  <section class="content">
+    <section class="welcome" id="welcome">
+      <span class="eyebrow">✦ FINBASE AI ASSISTANT</span>
+      <h1>Your smarter way to<br><span>financial clarity.</span></h1>
+      <p>Ask questions about FinBase products and policies. Get clear answers backed by our financial knowledge base, with sources you can verify.</p>
+    </section>
+    <section class="prompt-grid" id="prompts" aria-label="Suggested questions">
+      <button class="prompt" data-question="What are the current fixed deposit interest rates?"><span class="prompt-icon">↗</span><strong>Fixed deposits</strong><small>Rates, tenure & maturity</small></button>
+      <button class="prompt" data-question="My UPI payment failed but money was deducted. When will I get my refund?"><span class="prompt-icon">⇄</span><strong>UPI & payments</strong><small>Failed payments & refunds</small></button>
+      <button class="prompt" data-question="What are the savings account interest rates for different balance slabs?"><span class="prompt-icon">▥</span><strong>Savings accounts</strong><small>Interest & account terms</small></button>
+      <button class="prompt" data-question="What are the annual fees and benefits of FinBase credit cards?"><span class="prompt-icon">▣</span><strong>Credit cards</strong><small>Fees, rewards & billing</small></button>
+      <button class="prompt" data-question="What is the foreclosure charge on a personal loan after 24 months?"><span class="prompt-icon">⌁</span><strong>Personal loans</strong><small>Eligibility, EMI & closure</small></button>
+      <button class="prompt" data-question="Which documents are accepted for KYC verification?"><span class="prompt-icon">✓</span><strong>KYC & security</strong><small>Verification & protection</small></button>
+    </section>
+    <section class="chat" id="chat" aria-live="polite"></section>
+    <div class="composer-wrap">
+      <form class="composer" id="chatForm"><input id="question" type="text" maxlength="500" minlength="2" placeholder="Ask anything about FinBase…" autocomplete="off" required aria-label="Your question"><button class="send" id="sendBtn" type="submit" aria-label="Send question">↑</button></form>
+      <p class="privacy">FinBase AI can make mistakes. Always verify important financial decisions against the cited policy.</p>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const form = $('chatForm'), input = $('question'), chat = $('chat'), welcome = $('welcome'), prompts = $('prompts');
+  const history = [];
+  let busy = false;
+
+  function setService(ok, message, detail) {
+    $('kbDot').classList.toggle('ok', ok); $('topDot').classList.toggle('ok', ok);
+    $('kbStatus').textContent = ok ? 'Knowledge base online' : 'Knowledge base unavailable';
+    $('topStatus').textContent = message;
+    $('kbMeta').textContent = detail || (ok ? 'Six policy documents indexed' : 'Please check the application service');
+  }
+  async function checkHealth() {
+    try {
+      const response = await fetch('/health');
+      if (!response.ok) throw new Error('Health check failed');
+      const data = await response.json();
+      setService(data.status === 'ok' && data.chunks > 0, 'Service connected', `${data.chunks} searchable document sections`);
+    } catch (_) { setService(false, 'Service unavailable', 'The assistant could not reach the backend'); }
+  }
+  function addMessage(text, role, sources = [], loading = false) {
+    const row = document.createElement('div'); row.className = `message ${role}`;
+    const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = role === 'user' ? 'YOU' : 'F';
+    const bubble = document.createElement('div'); bubble.className = 'bubble';
+    const meta = document.createElement('div'); meta.className = 'bubble-meta'; meta.textContent = role === 'user' ? 'YOU' : 'FINBASE ASSISTANT';
+    const body = document.createElement('p'); body.textContent = text;
+    bubble.append(meta, body);
+    if (loading) {
+      body.textContent = 'Searching the knowledge base';
+      const dots = document.createElement('span'); dots.className = 'loading-dots';
+      for (let i=0;i<3;i++) dots.append(document.createElement('i'));
+      body.append(dots);
+    }
+    if (sources.length) {
+      const wrap = document.createElement('div'); wrap.className = 'sources';
+      const title = document.createElement('div'); title.className = 'sources-title'; title.textContent = `Sources · ${sources.length}`; wrap.append(title);
+      sources.forEach((source) => {
+        const details = document.createElement('details'); details.className = 'source-card';
+        const summary = document.createElement('summary');
+        const label = document.createElement('span'); label.textContent = `${source.title || source.source} · p.${source.page}`;
+        const tag = document.createElement('span'); tag.className = 'source-tag'; tag.textContent = source.section || source.source;
+        summary.append(label, tag);
+        const excerpt = document.createElement('div'); excerpt.className = 'source-body'; excerpt.textContent = source.text || 'No excerpt supplied.';
+        details.append(summary, excerpt); wrap.append(details);
+      });
+      bubble.append(wrap);
+    }
+    if (role === 'assistant' && !loading) {
+      const actions = document.createElement('div'); actions.className = 'bubble-actions';
+      const copy = document.createElement('button'); copy.className = 'copy-btn'; copy.textContent = 'Copy answer';
+      copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch (_) { copy.textContent = 'Copy unavailable'; } });
+      actions.append(copy); bubble.append(actions);
+    }
+    row.append(avatar, bubble); chat.append(row); row.scrollIntoView({behavior:'smooth',block:'end'});
+    return {row, body, bubble};
+  }
+  async function ask(question) {
+    if (busy || question.trim().length < 2) return;
+    busy = true; $('sendBtn').disabled = true;
+    welcome.style.display = 'none'; prompts.style.display = 'none'; chat.classList.add('visible');
+    addMessage(question, 'user');
+    const pending = addMessage('', 'assistant', [], true);
+    try {
+      const response = await fetch('/api/chat', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history})});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || 'The assistant could not process your question.');
+      pending.row.remove();
+      addMessage(data.answer || 'No answer was returned.', 'assistant', data.sources || []);
+      history.push(question);
+    } catch (error) {
+      pending.body.textContent = error.message || 'Something went wrong. Please try again.';
+      pending.body.classList.add('error');
+    } finally { busy = false; $('sendBtn').disabled = false; input.focus(); }
+  }
+  form.addEventListener('submit', (event) => { event.preventDefault(); const q = input.value.trim(); if (!q) return; input.value = ''; ask(q); });
+  prompts.querySelectorAll('[data-question]').forEach((button) => button.addEventListener('click', () => ask(button.dataset.question)));
+  $('newChat').addEventListener('click', () => { history.length = 0; chat.replaceChildren(); chat.classList.remove('visible'); welcome.style.display = ''; prompts.style.display = ''; input.value = ''; input.focus(); $('sidebar').classList.remove('open'); });
+  $('menuBtn').addEventListener('click', () => $('sidebar').classList.toggle('open'));
+  checkHealth();
+})();
+</script>
+</body>
+</html>

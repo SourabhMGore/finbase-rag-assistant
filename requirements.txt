@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+pdfplumber
+fastembed
+faiss-cpu
+numpy
+pytest
